@@ -26,6 +26,7 @@ All options live under `nowo_hot_reload`:
 - [CSP](#csp)
 - [HTML detection](#html-detection)
 - [Web Debug Toolbar](#web-debug-toolbar)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Render gate
 
@@ -54,3 +55,23 @@ Performance implications (one HTML rewrite when the gate is open; zero body work
 
 When Twig is available, `HotReloadDataCollector` registers as profiler id `nowo_hot_reload`. No extra configuration is required. The panel reports whether assets were injected on the request (`lateCollect` reads `_nowo_hot_reload_injected`) and tabs for **Environment checks** (same diagnostics as `php bin/console nowo:hot-reload:check`), **Runtime**, **Client assets**, **CSP**, and **Help**. How to interpret those checks and fix Caddy/env: [Environment setup](ENVIRONMENT.md#validate-the-setup). Templates use `@NowoHotReloadBundle/...`; overrides live under `templates/bundles/NowoHotReloadBundle/` — see [USAGE.md](USAGE.md#overriding-templates-req-twig-001).
 
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+HotReloadBundle is a **development** aid (it refuses `enabled: true` in `prod` unless `allow_production` is set) whose
+gate depends on the server environment (`FRANKENPHP_HOT_RELOAD`, `FRANKENPHP_MODE`). It must work before and without a
+database, and the values below either decide whether anything is injected, or put a URL into a `<script src>` that the
+browser executes.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `enabled`, `auto_inject`, `require_frankenphp_env`, `allow_production` | bool | `true`, `true`, `true`, `false` | no | yes | the render gate and the production guard: whether the bundle injects at all (security control and compile-time wiring) |
+| `mercure_url` | string\|null | `null` | no | yes | the Mercure hub the browser opens an event stream to (a DSN-like endpoint, rule 6); it also unlocks injection when `FRANKENPHP_HOT_RELOAD` is absent. The bundle does not call it. |
+| `idiomorph_script_url`, `hot_reload_script_url` | string | version-pinned jsDelivr URLs | no | yes | **security control**: each becomes a `<script src>` executed by the browser, so a value from the database would allow script injection into every page; they stay in configuration, together with the CSP settings that allow their hosts |
+| `client_mode`, `idiomorph` | enum / bool | `cdn`, `true` | no | yes | choose which browser scripts are rendered (wiring of the injected markup) |
+| `ignore_path_prefixes`, `preserve_selectors`, `preserve_observe` | list / list / bool | see above | no | yes | development toolbar compatibility, read when the subscriber is built |
+| `csp_nonce_request_attribute`, `csp_augment_script_src`, `csp_script_src_hosts` | string\|null / bool / list | see above | no | yes | **security control**: Content-Security-Policy handling for the injected scripts |
+
+The bundle owns no secret and makes no outbound request (the browser loads the scripts).

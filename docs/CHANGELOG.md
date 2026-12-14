@@ -34,6 +34,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable
+  (this is a development aid whose render gate, Mercure endpoint, script URLs and CSP handling are wiring or security
+  controls, and it must work without a database), so the bundle has no settings port and no `runtime_settings` option.
+  No code change.
+
 ## [1.8.1] - 2026-12-13
 
 ### Changed
