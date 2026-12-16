@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `HotReloadResponseSubscriber` now types the event dispatcher against `Symfony\Contracts\EventDispatcher\EventDispatcherInterface`; the `Symfony\Component\EventDispatcher\EventDispatcherInterface` autowiring alias is deprecated in Symfony 8.2. `symfony/event-dispatcher-contracts` is now a direct requirement.
+
 ### Documentation
 
 - REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable
