@@ -26,9 +26,9 @@ final class HotReloadInjectEventState
     public static function attach(HotReloadInjectEvent $event, ?Request $request, ?Response $response, string $body): void
     {
         // @igor-ignore - WeakMap keyed by the per-response event; entries are collected with it.
-        self::$states ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$states ??= new WeakMap(); // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-response event; collected with it)
         // @igor-ignore - WeakMap keyed by the per-response event; entries are collected with it.
-        self::$states[$event] = ['request' => $request, 'response' => $response, 'body' => $body]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty
+        self::$states[$event] = ['request' => $request, 'response' => $response, 'body' => $body]; // @phpstan-ignore frankenphp.worker.noMutableStaticProperty (WeakMap keyed by the per-response event; collected with it)
     }
 
     public static function request(HotReloadInjectEvent $event): ?Request
