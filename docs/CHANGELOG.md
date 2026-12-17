@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Inline `@phpstan-ignore` comments in `HotReloadInjectEventState` now carry the reason (comment-only, no behaviour change).
+
 ## [1.8.2] - 2026-12-16
 
 ### Fixed

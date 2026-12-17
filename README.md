@@ -154,6 +154,8 @@ make release-check
 
 - Tests: PHPUnit (PHP)
 - PHP: **100%** lines (1229/1229, measured with `make test-coverage`; `make test-coverage` and CI fail below 100%)
+- TS/JS: N/A (hand-written client scripts, covered by the demo Playwright suite only)
+- Python: N/A
 
 ## License and author
 
