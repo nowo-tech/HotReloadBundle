@@ -1,12 +1,12 @@
 # Hot Reload Bundle — Baseline product specification
 
 **Package**: `nowo-tech/hot-reload-bundle`  
-**Last audited**: 2026-09-24  
+**Last audited**: 2026-12-30  
 **Inventory**: [`code-inventory.md`](code-inventory.md)
 
 ## Overview
 
-HotReloadBundle injects [FrankenPHP Hot Reload](https://frankenphp.dev/docs/hot-reload/) client assets (meta Mercure URL, optional Idiomorph, frankenphp-hot-reload ESM or bundle-served multi-tab clients) into Symfony HTML responses in development. Auto-inject via `HotReloadResponseSubscriber` or Twig `{{ nowo_hot_reload_assets() }}`. Supported runtimes: PHP `>=8.1 <8.6`, Symfony **7.4+** and **8.0–8.2**. Compatible with FrankenPHP **worker** mode including **`reset_kernel: false`** (long-lived kernel, no reboot between requests).
+HotReloadBundle injects [FrankenPHP Hot Reload](https://frankenphp.dev/docs/hot-reload/) client assets (meta Mercure URL, optional Idiomorph, frankenphp-hot-reload ESM or bundle-served multi-tab clients) into Symfony HTML responses in development. Auto-inject via `HotReloadResponseSubscriber` or Twig `{{ nowo_hot_reload_assets() }}`. Supported runtimes: PHP `>=8.2 <8.7`, Symfony **7.4+** and **8.0–8.2**. Compatible with FrankenPHP **worker** mode including **`reset_kernel: false`** (long-lived kernel, no reboot between requests).
 
 ## Functional requirements
 
@@ -86,6 +86,26 @@ HotReloadBundle injects [FrankenPHP Hot Reload](https://frankenphp.dev/docs/hot-
 - Writing FrankenPHP / Caddy Mercure / `hot_reload` / worker `watch` configuration (integrator-owned). The check command may **inspect** a Caddyfile when `--caddyfile` is given; it does not generate or modify one.
 - Enabling Hot Reload in production.
 - Injecting into JSON/API responses.
+
+## Success criteria
+
+| ID | Criterion |
+| --- | --- |
+| SC-001 | [`code-inventory.md`](code-inventory.md) maps **23/23** files under `src/` to at least one FR. |
+| SC-002 | PHPUnit line coverage is 100% (`make test-coverage` fails below `COVERAGE_MIN=100`). |
+| SC-003 | PHPStan, PHP-CS-Fixer, Rector (dry run) and Igor report no errors. |
+
+## Validation commands
+
+```bash
+git ls-files src | wc -l   # 23, must equal SC-001
+make test-coverage         # PHPUnit and the coverage gate (SC-002)
+make phpstan
+make cs-check
+make rector-dry
+make igor
+make release-check         # full pre-release chain
+```
 
 ## Traceability
 
