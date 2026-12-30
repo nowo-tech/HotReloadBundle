@@ -92,7 +92,7 @@ HotReloadBundle injects [FrankenPHP Hot Reload](https://frankenphp.dev/docs/hot-
 
 - **Snippet**: the meta tag and scripts that `HotReloadAssets` renders, marked with `data-nowo-hot-reload`.
 - **Client mode** (`client_mode`): `cdn`, `visibility`, `shared_worker` or `always`.
-- **Diagnostic check**: one pass, warning or failure entry of the check command and the profiler panel.
+- **Diagnostic check**: one entry of the check command and the profiler panel, with status `pass`, `fail`, `warn`, `info` or `skip`.
 
 ## Assumptions
 
